@@ -5,37 +5,37 @@
       "check": "1-login",
       "ok": true,
       "detail": "http 200",
-      "ms": 12.4
+      "ms": 12.7
     },
     {
       "check": "2-member-file",
       "ok": true,
       "detail": "http 200",
-      "ms": 41.6
+      "ms": 40.5
     },
     {
       "check": "3-signup",
       "ok": true,
       "detail": "http 201 status=already-signed-up",
-      "ms": 12.4
+      "ms": 10.6
     },
     {
       "check": "4-lead-flow",
       "ok": true,
       "detail": "http 200",
-      "ms": 13.6
+      "ms": 11.2
     },
     {
       "check": "5-kb-search",
       "ok": true,
       "detail": "http 200 hits=2",
-      "ms": 9.8
+      "ms": 12.1
     },
     {
       "check": "6-miniapp-auth",
       "ok": true,
       "detail": "http 200",
-      "ms": 9.3
+      "ms": 10.0
     }
   ]
 }

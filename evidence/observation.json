@@ -4,7 +4,7 @@
   "samples": 5,
   "requests": 15,
   "p50_ms": 2.7,
-  "p95_ms": 4.5,
+  "p95_ms": 4.3,
   "five_xx": 0,
   "five_xx_pct": 0.0,
   "redis_failures": 0,

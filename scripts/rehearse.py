@@ -267,7 +267,8 @@ def main(argv=None) -> int:
 
     if not args.skip_rollback_drill:
         # Drill the rollback path so the 60-minute buffer is backed by a measured number.
-        drill = _rollback_drill(args.base_url, previous, db_url, supervisor, timeline["rollback"])
+        drill = _rollback_drill(args.base_url, previous, db_url, supervisor,
+                                timeline["rollback"], tag)
     else:
         drill = {"skipped": True}
 
@@ -450,7 +451,7 @@ def _close(decision: str):
 
 
 def _rollback_drill(base_url: str, previous: str, db_url: str, supervisor: AppSupervisor,
-                    rollback_plan: list) -> dict:
+                    rollback_plan: list, tag: str) -> dict:
     started = now_utc()
     steps = []
     for name, fn in [
@@ -464,13 +465,26 @@ def _rollback_drill(base_url: str, previous: str, db_url: str, supervisor: AppSu
         steps.append({"step": name, "ok": ok, "at": at.isoformat(),
                       "seconds": round((now_utc() - at).total_seconds(), 2)})
         print(f"  {'☑' if ok else '✗'} {name}")
-    if supervisor.mode == "local" and not getattr(supervisor, "_drill", False):
-        supervisor._drill = True
-        supervisor.stop()
-        supervisor.start(previous)
-    health = _dict(_healthy(base_url), {"healthy": _healthy(base_url)})
+    # R5: the app must come back on the previous image tag.
+    supervisor.stop()
+    supervisor.start(previous)
+    health = _dict(_healthy(base_url) and _tag_of(base_url) == previous,
+                   {"healthy": _healthy(base_url), "image_tag": _tag_of(base_url)})
     steps.append({"step": "R5-health", "ok": bool(health["ok"]), "at": now_utc().isoformat(),
                   "seconds": 0.0})
+    print(f"  {'☑' if health['ok'] else '✗'} R5-health {health}")
+
+    # R6: the drill puts the window back where it found it (schema at head, target tag) so the
+    # environment is usable afterwards; a real rollback would stop here instead.
+    restore_ok = _alembic_sub(["upgrade", "head"]).returncode == 0
+    run(["scripts.switch_control", "route", "--image-tag", tag])
+    supervisor.stop()
+    supervisor.start(tag)
+    restored = _dict(restore_ok and _healthy(base_url) and _tag_of(base_url) == tag,
+                     {"alembic": "head", "image_tag": _tag_of(base_url)})
+    steps.append({"step": "R6-restore-window-state", "ok": bool(restored["ok"]),
+                  "at": now_utc().isoformat(), "seconds": 0.0})
+    print(f"  {'☑' if restored['ok'] else '✗'} R6-restore-window-state {restored}")
     drill = {
         "started_at": started.isoformat(),
         "finished_at": now_utc().isoformat(),

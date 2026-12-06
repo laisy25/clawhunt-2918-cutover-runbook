@@ -1,6 +1,6 @@
 {
   "archive": "evidence\\archive-rehearsal.tar.gz",
-  "bytes": 2044,
+  "bytes": 2048,
   "files": [
     "deployed.json",
     "freeze.json",
