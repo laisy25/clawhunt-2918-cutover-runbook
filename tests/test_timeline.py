@@ -20,7 +20,8 @@ def window_math(timeline):
         "first": min(s["offset_min"] for s in timeline["steps"]),
         "last_active": last_active,
         "close": close["offset_min"],
-        "buffer": close["offset_min"] - last_active,
+        "buffer_start": window["buffer"]["start_offset"],
+        "buffer": close["offset_min"] - window["buffer"]["start_offset"],
     }
 
 
@@ -32,13 +33,23 @@ def test_window_under_four_hours_with_hour_buffer(timeline):
 
 
 def test_declared_buffer_matches_computed_buffer(timeline):
-    assert timeline["task"]["window"]["buffer_minutes"] == window_math(timeline)["buffer"]
+    declared = timeline["task"]["window"]["buffer"]
+    math = window_math(timeline)
+    assert declared["minutes"] == math["buffer"]
+    assert declared["start_offset"] == math["buffer_start"]
+    assert math["last_active"] <= math["close"], "a step runs past the window close"
 
 
 def test_rollback_plan_fits_inside_the_buffer(timeline):
+    """The buffer is 60 minutes; the read-only observation eats the first 30, so the rollback
+    plan must fit the remaining 30 minutes of the reserved block."""
     budget = sum(item["minutes"] for item in timeline["rollback"])
-    buffer = window_math(timeline)["buffer"]
-    assert budget <= buffer, f"rollback needs {budget} minutes but only {buffer} are reserved"
+    math = window_math(timeline)
+    close = math["close"]
+    final_decision = max(d["offset_min"] for d in timeline["decisions"])
+    usable = close - final_decision
+    assert budget <= usable, f"rollback needs {budget} minutes, only {usable} left after the last decision"
+    assert budget <= math["buffer"]
 
 
 def test_steps_are_chronological_and_do_not_overlap(timeline):

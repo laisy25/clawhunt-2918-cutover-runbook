@@ -2,9 +2,9 @@
   "mode": "local",
   "tag": "prod-2026-12-06-0001-rehearsal",
   "previous_tag": "prod-2026-11-29-0001-rehearsal",
-  "started_at": "2026-12-06T01:46:42.267901+00:00",
-  "finished_at": "2026-12-06T01:47:31.030760+00:00",
-  "wall_clock_minutes": 0.81,
+  "started_at": "2026-12-06T02:03:37.440227+00:00",
+  "finished_at": "2026-12-06T02:04:25.702622+00:00",
+  "wall_clock_minutes": 0.8,
   "records": [
     {
       "id": "S01",
@@ -12,10 +12,10 @@
       "owner": "CM",
       "planned_offset_min": -60,
       "planned_duration_min": 10,
-      "start_utc": "2026-12-06T01:46:42.268054+00:00",
-      "end_utc": "2026-12-06T01:46:42.268057+00:00",
-      "start_local": "09:46:42",
-      "end_local": "09:46:42",
+      "start_utc": "2026-12-06T02:03:37.440288+00:00",
+      "end_utc": "2026-12-06T02:03:37.440289+00:00",
+      "start_local": "10:03:37",
+      "end_local": "10:03:37",
       "actual_seconds": 0.0,
       "actual_minutes": 0.0,
       "ok": true,
@@ -31,10 +31,10 @@
       "owner": "SRE",
       "planned_offset_min": -50,
       "planned_duration_min": 10,
-      "start_utc": "2026-12-06T01:46:42.268126+00:00",
-      "end_utc": "2026-12-06T01:46:42.268129+00:00",
-      "start_local": "09:46:42",
-      "end_local": "09:46:42",
+      "start_utc": "2026-12-06T02:03:37.440325+00:00",
+      "end_utc": "2026-12-06T02:03:37.440326+00:00",
+      "start_local": "10:03:37",
+      "end_local": "10:03:37",
       "actual_seconds": 0.0,
       "actual_minutes": 0.0,
       "ok": true,
@@ -49,14 +49,14 @@
       "id": "S03",
       "title": "发布维护公告并开启维护页",
       "owner": "OPS",
-      "planned_offset_min": -40,
+      "planned_offset_min": -30,
       "planned_duration_min": 10,
-      "start_utc": "2026-12-06T01:46:42.268157+00:00",
-      "end_utc": "2026-12-06T01:46:44.323117+00:00",
-      "start_local": "09:46:42",
-      "end_local": "09:46:44",
-      "actual_seconds": 2.05,
-      "actual_minutes": 0.03,
+      "start_utc": "2026-12-06T02:03:37.440348+00:00",
+      "end_utc": "2026-12-06T02:03:38.922173+00:00",
+      "start_local": "10:03:37",
+      "end_local": "10:03:38",
+      "actual_seconds": 1.48,
+      "actual_minutes": 0.02,
       "ok": true,
       "detail": {
         "maintenance": true,
@@ -70,13 +70,13 @@
       "id": "S04",
       "title": "最终只读预检",
       "owner": "SRE",
-      "planned_offset_min": -30,
+      "planned_offset_min": -20,
       "planned_duration_min": 10,
-      "start_utc": "2026-12-06T01:46:44.323172+00:00",
-      "end_utc": "2026-12-06T01:46:45.861525+00:00",
-      "start_local": "09:46:44",
-      "end_local": "09:46:45",
-      "actual_seconds": 1.54,
+      "start_utc": "2026-12-06T02:03:38.922245+00:00",
+      "end_utc": "2026-12-06T02:03:40.631208+00:00",
+      "start_local": "10:03:38",
+      "end_local": "10:03:40",
+      "actual_seconds": 1.71,
       "actual_minutes": 0.03,
       "ok": true,
       "detail": {
@@ -90,9 +90,9 @@
               "db": true,
               "redis": true
             },
-            "checked_at": "2026-12-06T01:46:45.441780+00:00"
+            "checked_at": "2026-12-06T02:03:40.173959+00:00"
           },
-          "ms": 352.9
+          "ms": 393.0
         },
         "disk": {
           "free_pct": 30.2
@@ -107,12 +107,12 @@
       "id": "S05",
       "title": "静默观察，等待冻结时刻",
       "owner": "CM",
-      "planned_offset_min": -12,
-      "planned_duration_min": 12,
-      "start_utc": "2026-12-06T01:46:45.861606+00:00",
-      "end_utc": "2026-12-06T01:46:45.861608+00:00",
-      "start_local": "09:46:45",
-      "end_local": "09:46:45",
+      "planned_offset_min": -10,
+      "planned_duration_min": 10,
+      "start_utc": "2026-12-06T02:03:40.631274+00:00",
+      "end_utc": "2026-12-06T02:03:40.631275+00:00",
+      "start_local": "10:03:40",
+      "end_local": "10:03:40",
       "actual_seconds": 0.0,
       "actual_minutes": 0.0,
       "ok": true,
@@ -127,13 +127,13 @@
       "title": "冻结试运行环境写入",
       "owner": "DBA",
       "planned_offset_min": 0,
-      "planned_duration_min": 3,
-      "start_utc": "2026-12-06T01:46:45.861633+00:00",
-      "end_utc": "2026-12-06T01:46:50.043778+00:00",
-      "start_local": "09:46:45",
-      "end_local": "09:46:50",
-      "actual_seconds": 4.18,
-      "actual_minutes": 0.07,
+      "planned_duration_min": 10,
+      "start_utc": "2026-12-06T02:03:40.631294+00:00",
+      "end_utc": "2026-12-06T02:03:45.247969+00:00",
+      "start_local": "10:03:40",
+      "end_local": "10:03:45",
+      "actual_seconds": 4.62,
+      "actual_minutes": 0.08,
       "ok": true,
       "detail": {
         "freeze": true,
@@ -148,12 +148,12 @@
       "id": "S07",
       "title": "执行终次增量数据迁移",
       "owner": "DE",
-      "planned_offset_min": 3,
-      "planned_duration_min": 15,
-      "start_utc": "2026-12-06T01:46:50.043859+00:00",
-      "end_utc": "2026-12-06T01:46:51.285257+00:00",
-      "start_local": "09:46:50",
-      "end_local": "09:46:51",
+      "planned_offset_min": 10,
+      "planned_duration_min": 20,
+      "start_utc": "2026-12-06T02:03:45.248030+00:00",
+      "end_utc": "2026-12-06T02:03:46.492882+00:00",
+      "start_local": "10:03:45",
+      "end_local": "10:03:46",
       "actual_seconds": 1.24,
       "actual_minutes": 0.02,
       "ok": true,
@@ -162,23 +162,23 @@
         "tables": {
           "members": {
             "rows": 5,
-            "max_updated_at": "2026-12-06 09:46:35.393674+08:00"
+            "max_updated_at": "2026-12-06 10:03:34.613980+08:00"
           },
           "activities": {
             "rows": 2,
-            "max_updated_at": "2026-12-06 09:46:35.393674+08:00"
+            "max_updated_at": "2026-12-06 10:03:34.613980+08:00"
           },
           "signups": {
             "rows": 2,
-            "max_updated_at": "2026-12-06 09:46:35.393674+08:00"
+            "max_updated_at": "2026-12-06 10:03:34.613980+08:00"
           },
           "leads": {
             "rows": 3,
-            "max_updated_at": "2026-12-06 09:46:35.393674+08:00"
+            "max_updated_at": "2026-12-06 10:03:34.613980+08:00"
           },
           "kb_docs": {
             "rows": 5,
-            "max_updated_at": "2026-12-06 09:46:35.393674+08:00"
+            "max_updated_at": "2026-12-06 10:03:34.613980+08:00"
           },
           "miniapp_users": {
             "rows": 0,
@@ -193,14 +193,14 @@
       "id": "S08",
       "title": "迁移后自检",
       "owner": "DE",
-      "planned_offset_min": 18,
-      "planned_duration_min": 8,
-      "start_utc": "2026-12-06T01:46:51.285324+00:00",
-      "end_utc": "2026-12-06T01:46:52.067415+00:00",
-      "start_local": "09:46:51",
-      "end_local": "09:46:52",
-      "actual_seconds": 0.78,
-      "actual_minutes": 0.01,
+      "planned_offset_min": 30,
+      "planned_duration_min": 10,
+      "start_utc": "2026-12-06T02:03:46.492958+00:00",
+      "end_utc": "2026-12-06T02:03:47.398292+00:00",
+      "start_local": "10:03:46",
+      "end_local": "10:03:47",
+      "actual_seconds": 0.91,
+      "actual_minutes": 0.02,
       "ok": true,
       "detail": {
         "orphan_fk": 0,
@@ -214,13 +214,13 @@
       "id": "S09",
       "title": "运行数据核对脚本（差异必须为 0）",
       "owner": "DBA",
-      "planned_offset_min": 26,
-      "planned_duration_min": 8,
-      "start_utc": "2026-12-06T01:46:52.067487+00:00",
-      "end_utc": "2026-12-06T01:46:53.198922+00:00",
-      "start_local": "09:46:52",
-      "end_local": "09:46:53",
-      "actual_seconds": 1.13,
+      "planned_offset_min": 40,
+      "planned_duration_min": 10,
+      "start_utc": "2026-12-06T02:03:47.398376+00:00",
+      "end_utc": "2026-12-06T02:03:48.749646+00:00",
+      "start_local": "10:03:47",
+      "end_local": "10:03:48",
+      "actual_seconds": 1.35,
       "actual_minutes": 0.02,
       "ok": true,
       "detail": {
@@ -273,10 +273,10 @@
       "id": "D1",
       "title": "决策点 1：迁移核对之后",
       "owner": "DBA",
-      "planned_offset_min": 34,
+      "planned_offset_min": 50,
       "planned_duration_min": 3,
-      "start_local": "09:46:53",
-      "end_local": "09:46:53",
+      "start_local": "10:03:48",
+      "end_local": "10:03:48",
       "actual_seconds": 0.0,
       "actual_minutes": 0.0,
       "ok": true,
@@ -300,25 +300,25 @@
       "id": "S10",
       "title": "部署生产版本（指定镜像标签 + alembic upgrade head）",
       "owner": "SRE",
-      "planned_offset_min": 37,
-      "planned_duration_min": 12,
-      "start_utc": "2026-12-06T01:46:53.296688+00:00",
-      "end_utc": "2026-12-06T01:46:54.988583+00:00",
-      "start_local": "09:46:53",
-      "end_local": "09:46:54",
-      "actual_seconds": 1.69,
+      "planned_offset_min": 60,
+      "planned_duration_min": 15,
+      "start_utc": "2026-12-06T02:03:48.871378+00:00",
+      "end_utc": "2026-12-06T02:03:50.672655+00:00",
+      "start_local": "10:03:48",
+      "end_local": "10:03:50",
+      "actual_seconds": 1.8,
       "actual_minutes": 0.03,
       "ok": true,
       "detail": {
         "image_tag": "prod-2026-12-06-0001-rehearsal",
         "previous_tag": "prod-2026-11-29-0001-rehearsal",
-        "started_at": "2026-12-06T01:46:53.462462+00:00",
+        "started_at": "2026-12-06T02:03:49.040302+00:00",
         "alembic": {
           "exit_code": 0,
           "tail": []
         },
         "status": "deployed",
-        "finished_at": "2026-12-06T01:46:54.970772+00:00"
+        "finished_at": "2026-12-06T02:03:50.654605+00:00"
       },
       "error": null
     },
@@ -326,13 +326,13 @@
       "id": "S11",
       "title": "部署后健康检查",
       "owner": "SRE",
-      "planned_offset_min": 49,
-      "planned_duration_min": 3,
-      "start_utc": "2026-12-06T01:46:54.988663+00:00",
-      "end_utc": "2026-12-06T01:46:55.364030+00:00",
-      "start_local": "09:46:54",
-      "end_local": "09:46:55",
-      "actual_seconds": 0.38,
+      "planned_offset_min": 75,
+      "planned_duration_min": 5,
+      "start_utc": "2026-12-06T02:03:50.672749+00:00",
+      "end_utc": "2026-12-06T02:03:51.179852+00:00",
+      "start_local": "10:03:50",
+      "end_local": "10:03:51",
+      "actual_seconds": 0.51,
       "actual_minutes": 0.01,
       "ok": true,
       "detail": {
@@ -347,19 +347,19 @@
       "id": "S12",
       "title": "冒烟测试 6 条",
       "owner": "QA",
-      "planned_offset_min": 52,
-      "planned_duration_min": 15,
-      "start_utc": "2026-12-06T01:46:55.364105+00:00",
-      "end_utc": "2026-12-06T01:46:56.292757+00:00",
-      "start_local": "09:46:55",
-      "end_local": "09:46:56",
-      "actual_seconds": 0.93,
+      "planned_offset_min": 90,
+      "planned_duration_min": 20,
+      "start_utc": "2026-12-06T02:03:51.179927+00:00",
+      "end_utc": "2026-12-06T02:03:52.250097+00:00",
+      "start_local": "10:03:51",
+      "end_local": "10:03:52",
+      "actual_seconds": 1.07,
       "actual_minutes": 0.02,
       "ok": true,
       "detail": {
         "passed": 6,
         "total": 6,
-        "worst_ms": 40.5
+        "worst_ms": 32.0
       },
       "error": null
     },
@@ -367,10 +367,10 @@
       "id": "D2",
       "title": "决策点 2：冒烟测试之后",
       "owner": "TL",
-      "planned_offset_min": 67,
+      "planned_offset_min": 110,
       "planned_duration_min": 3,
-      "start_local": "09:46:57",
-      "end_local": "09:46:57",
+      "start_local": "10:03:53",
+      "end_local": "10:03:53",
       "actual_seconds": 0.0,
       "actual_minutes": 0.0,
       "ok": true,
@@ -381,7 +381,7 @@
         },
         "smoke_worst_ms": {
           "ok": true,
-          "value": 40.5
+          "value": 32.0
         },
         "deploy_record": {
           "ok": true,
@@ -400,57 +400,44 @@
     },
     {
       "id": "S13",
-      "title": "切换 DNS 或网关路由",
+      "title": "切换路由并进入观察期（路由 5 分钟 + 观察 30 分钟）",
       "owner": "SRE",
-      "planned_offset_min": 70,
-      "planned_duration_min": 8,
-      "start_utc": "2026-12-06T01:46:57.586334+00:00",
-      "end_utc": "2026-12-06T01:47:00.687515+00:00",
-      "start_local": "09:46:57",
-      "end_local": "09:47:00",
-      "actual_seconds": 3.1,
-      "actual_minutes": 0.05,
-      "ok": true,
-      "detail": {
-        "route": "prod-2026-12-06-0001-rehearsal",
-        "observed": [
-          "prod-2026-12-06-0001-rehearsal",
-          "prod-2026-12-06-0001-rehearsal",
-          "prod-2026-12-06-0001-rehearsal",
-          "prod-2026-12-06-0001-rehearsal",
-          "prod-2026-12-06-0001-rehearsal"
-        ],
-        "ok": true
-      },
-      "error": null
-    },
-    {
-      "id": "S14",
-      "title": "观察期（30 分钟）",
-      "owner": "SRE",
-      "planned_offset_min": 78,
+      "planned_offset_min": 120,
       "planned_duration_min": 30,
-      "start_utc": "2026-12-06T01:47:00.687592+00:00",
-      "end_utc": "2026-12-06T01:47:11.544345+00:00",
-      "start_local": "09:47:00",
-      "end_local": "09:47:11",
-      "actual_seconds": 10.86,
-      "actual_minutes": 0.18,
+      "start_utc": "2026-12-06T02:03:53.883419+00:00",
+      "end_utc": "2026-12-06T02:04:08.429114+00:00",
+      "start_local": "10:03:53",
+      "end_local": "10:04:08",
+      "actual_seconds": 14.55,
+      "actual_minutes": 0.24,
       "ok": true,
       "detail": {
-        "production_window_minutes": 30.0,
-        "wall_clock_seconds": 10.0,
-        "samples": 5,
-        "requests": 15,
-        "p50_ms": 2.7,
-        "p95_ms": 4.3,
-        "five_xx": 0,
-        "five_xx_pct": 0.0,
-        "redis_failures": 0,
-        "queue_backlog": 0,
-        "first_error_at": null,
-        "success_rate_pct": 100.0,
-        "ok": true
+        "route": {
+          "route": "prod-2026-12-06-0001-rehearsal",
+          "observed": [
+            "prod-2026-12-06-0001-rehearsal",
+            "prod-2026-12-06-0001-rehearsal",
+            "prod-2026-12-06-0001-rehearsal",
+            "prod-2026-12-06-0001-rehearsal",
+            "prod-2026-12-06-0001-rehearsal"
+          ],
+          "ok": true
+        },
+        "observation": {
+          "production_window_minutes": 30.0,
+          "wall_clock_seconds": 10.0,
+          "samples": 5,
+          "requests": 15,
+          "p50_ms": 2.3,
+          "p95_ms": 3.6,
+          "five_xx": 0,
+          "five_xx_pct": 0.0,
+          "redis_failures": 0,
+          "queue_backlog": 0,
+          "first_error_at": null,
+          "success_rate_pct": 100.0,
+          "ok": true
+        }
       },
       "error": null
     },
@@ -458,10 +445,10 @@
       "id": "D3",
       "title": "决策点 3：观察期之后（最终决策）",
       "owner": "CTO",
-      "planned_offset_min": 108,
+      "planned_offset_min": 150,
       "planned_duration_min": 3,
-      "start_local": "09:47:11",
-      "end_local": "09:47:11",
+      "start_local": "10:04:08",
+      "end_local": "10:04:08",
       "actual_seconds": 0.0,
       "actual_minutes": 0.0,
       "ok": true,
@@ -472,7 +459,7 @@
         },
         "p95_under_budget": {
           "ok": true,
-          "value": 4.3
+          "value": 3.6
         },
         "redis_failures_zero": {
           "ok": true,
@@ -482,16 +469,16 @@
       "error": null
     },
     {
-      "id": "S15",
+      "id": "S14",
       "title": "关闭维护页并发布上线公告",
       "owner": "OPS",
-      "planned_offset_min": 111,
+      "planned_offset_min": 153,
       "planned_duration_min": 5,
-      "start_utc": "2026-12-06T01:47:11.546870+00:00",
-      "end_utc": "2026-12-06T01:47:13.176032+00:00",
-      "start_local": "09:47:11",
-      "end_local": "09:47:13",
-      "actual_seconds": 1.63,
+      "start_utc": "2026-12-06T02:04:08.431577+00:00",
+      "end_utc": "2026-12-06T02:04:09.943124+00:00",
+      "start_local": "10:04:08",
+      "end_local": "10:04:09",
+      "actual_seconds": 1.51,
       "actual_minutes": 0.03,
       "ok": true,
       "detail": {
@@ -503,21 +490,21 @@
       "error": null
     },
     {
-      "id": "S16",
+      "id": "S15",
       "title": "值班交接与记录归档",
       "owner": "CM",
-      "planned_offset_min": 116,
-      "planned_duration_min": 4,
-      "start_utc": "2026-12-06T01:47:13.176104+00:00",
-      "end_utc": "2026-12-06T01:47:13.431369+00:00",
-      "start_local": "09:47:13",
-      "end_local": "09:47:13",
-      "actual_seconds": 0.26,
+      "planned_offset_min": 158,
+      "planned_duration_min": 5,
+      "start_utc": "2026-12-06T02:04:09.943201+00:00",
+      "end_utc": "2026-12-06T02:04:10.157517+00:00",
+      "start_local": "10:04:09",
+      "end_local": "10:04:10",
+      "actual_seconds": 0.21,
       "actual_minutes": 0.0,
       "ok": true,
       "detail": {
         "archive": "evidence\\archive-rehearsal.tar.gz",
-        "bytes": 2048,
+        "bytes": 2035,
         "files": [
           "deployed.json",
           "freeze.json",
@@ -538,70 +525,70 @@
       "error": null
     },
     {
-      "id": "S17",
-      "title": "回滚窗口关闭 / 宣布切换完成（或宣布回滚完成）",
+      "id": "S16",
+      "title": "宣布切换完成（或宣布回滚完成）并关窗",
       "owner": "CM",
       "planned_offset_min": 180,
       "planned_duration_min": 0,
-      "start_utc": "2026-12-06T01:47:13.431501+00:00",
-      "end_utc": "2026-12-06T01:47:14.170216+00:00",
-      "start_local": "09:47:13",
-      "end_local": "09:47:14",
-      "actual_seconds": 0.74,
+      "start_utc": "2026-12-06T02:04:10.157578+00:00",
+      "end_utc": "2026-12-06T02:04:10.744507+00:00",
+      "start_local": "10:04:10",
+      "end_local": "10:04:10",
+      "actual_seconds": 0.59,
       "actual_minutes": 0.01,
       "ok": true,
       "detail": {
         "decision": "GO",
         "route_image_tag": "prod-2026-12-06-0001-rehearsal",
-        "closed_at": "2026-12-06T01:47:14.128283+00:00",
+        "closed_at": "2026-12-06T02:04:10.711433+00:00",
         "rollback_channel_open": false
       },
       "error": null
     }
   ],
   "rollback_drill": {
-    "started_at": "2026-12-06T01:47:14.170313+00:00",
-    "finished_at": "2026-12-06T01:47:31.029685+00:00",
-    "seconds": 16.86,
+    "started_at": "2026-12-06T02:04:10.744587+00:00",
+    "finished_at": "2026-12-06T02:04:25.701651+00:00",
+    "seconds": 14.96,
     "steps": [
       {
         "step": "R1-route-back",
         "ok": true,
-        "at": "2026-12-06T01:47:14.170317+00:00",
-        "seconds": 1.37
+        "at": "2026-12-06T02:04:10.744595+00:00",
+        "seconds": 1.02
       },
       {
         "step": "R2-alembic-down",
         "ok": true,
-        "at": "2026-12-06T01:47:15.541408+00:00",
-        "seconds": 1.67
+        "at": "2026-12-06T02:04:11.765873+00:00",
+        "seconds": 1.4
       },
       {
         "step": "R3-maintenance-on",
         "ok": true,
-        "at": "2026-12-06T01:47:17.213714+00:00",
-        "seconds": 1.24
+        "at": "2026-12-06T02:04:13.164364+00:00",
+        "seconds": 1.05
       },
       {
         "step": "R4-unfreeze",
         "ok": true,
-        "at": "2026-12-06T01:47:18.449989+00:00",
-        "seconds": 1.68
+        "at": "2026-12-06T02:04:14.216531+00:00",
+        "seconds": 1.34
       },
       {
         "step": "R5-health",
         "ok": true,
-        "at": "2026-12-06T01:47:24.233168+00:00",
+        "at": "2026-12-06T02:04:19.679321+00:00",
         "seconds": 0.0
       },
       {
         "step": "R6-restore-window-state",
         "ok": true,
-        "at": "2026-12-06T01:47:31.029654+00:00",
+        "at": "2026-12-06T02:04:25.701631+00:00",
         "seconds": 0.0
       }
     ],
-    "rollback_plan_budget_minutes": 41,
+    "rollback_plan_budget_minutes": 30,
     "verdict": "PASS"
   }
 }

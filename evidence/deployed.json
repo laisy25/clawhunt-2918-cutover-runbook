@@ -1,11 +1,11 @@
 {
   "image_tag": "prod-2026-12-06-0001-rehearsal",
   "previous_tag": "prod-2026-11-29-0001-rehearsal",
-  "started_at": "2026-12-06T01:46:53.462462+00:00",
+  "started_at": "2026-12-06T02:03:49.040302+00:00",
   "alembic": {
     "exit_code": 0,
     "tail": []
   },
   "status": "deployed",
-  "finished_at": "2026-12-06T01:46:54.970772+00:00"
+  "finished_at": "2026-12-06T02:03:50.654605+00:00"
 }

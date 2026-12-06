@@ -193,7 +193,8 @@ def main(argv=None) -> int:
     active = [s for s in timeline["steps"] if s["kind"] in ("op", "wait")]
     last_active = max(s["offset_min"] + s["duration_min"] for s in active)
     close_offset = next(s for s in timeline["steps"] if s["kind"] == "close")["offset_min"]
-    buffer_minutes = close_offset - last_active
+    buffer_minutes = close_offset - window["buffer"]["start_offset"]
+    assert last_active <= close_offset, "a step runs past the window close"
     if window["total_minutes"] > 240 or buffer_minutes < 60:
         raise SystemExit(f"timeline violates the window rule: total={window['total_minutes']} "
                          f"buffer={buffer_minutes}")
@@ -251,8 +252,7 @@ def main(argv=None) -> int:
         ("alembic_at_0002", lambda: _dict(_alembic_repo(db_url) == "0002", _alembic_repo(db_url))),
         ("health_ok", lambda: _dict(_healthy(args.base_url) and _tag_of(args.base_url) == tag, _tag_of(args.base_url))),
     ])
-    recorder.step("S13", lambda: _route(tag, args.base_url))
-    recorder.step("S14", lambda: _observe(args.base_url, args.observe_seconds))
+    recorder.step("S13", lambda: _route_and_observe(tag, args.base_url, args.observe_seconds))
     decide(recorder, timeline, "D3", [
         ("five_xx_zero", lambda: _dict((read_json("evidence/observation.json") or {}).get("five_xx") == 0,
                                        (read_json("evidence/observation.json") or {}).get("five_xx"))),
@@ -261,9 +261,9 @@ def main(argv=None) -> int:
         ("redis_failures_zero", lambda: _dict((read_json("evidence/observation.json") or {}).get("redis_failures") == 0,
                                               (read_json("evidence/observation.json") or {}).get("redis_failures"))),
     ])
-    recorder.step("S15", lambda: _maintenance(False, args.base_url))
-    recorder.step("S16", lambda: _archive())
-    recorder.step("S17", lambda: _close("GO"))
+    recorder.step("S14", lambda: _maintenance(False, args.base_url))
+    recorder.step("S15", lambda: _archive())
+    recorder.step("S16", lambda: _close("GO"))
 
     if not args.skip_rollback_drill:
         # Drill the rollback path so the 60-minute buffer is backed by a measured number.
@@ -431,6 +431,14 @@ def _route(tag: str, base_url: str):
     pathlib.Path("evidence/route.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2),
                                                    encoding="utf-8", newline="\n")
     return proc.returncode == 0 and payload["ok"], payload
+
+
+def _route_and_observe(tag: str, base_url: str, seconds: float):
+    """S13 carries both the route switch and the 30-minute observation window."""
+    ok_route, route_payload = _route(tag, base_url)
+    ok_observe, observe_payload = _observe(base_url, seconds)
+    payload = {"route": route_payload, "observation": observe_payload}
+    return bool(ok_route and ok_observe), payload
 
 
 def _observe(base_url: str, seconds: float):

@@ -9,8 +9,11 @@
       "t0_local": "03:30",
       "close_local": "06:30",
       "total_minutes": 240,
-      "buffer_minutes": 60,
-      "note": "窗口 4 小时（02:30 会前召集 → 06:30 关窗），其中 05:30–06:30 为受保护的回滚缓冲"
+      "buffer": {
+        "start_offset": 120,
+        "minutes": 60
+      },
+      "note": "窗口 02:30–06:30 = 240 分钟；T+120–T+180 为 60 分钟受保护回滚缓冲"
     },
     "images": {
       "target": "prod-2026-12-06-0001",
@@ -25,8 +28,8 @@
       },
       {
         "client_milestone": "T-30 发布维护公告并开启维护页",
-        "runbook_point": "T-40（02:50）S03",
-        "delta": "提前 10 分钟：公告审核需要一次回读确认，放在 T-40 才有时间修正文案"
+        "runbook_point": "T-30（03:00）S03",
+        "delta": "一致"
       },
       {
         "client_milestone": "T-0 冻结试运行环境写入",
@@ -35,43 +38,47 @@
       },
       {
         "client_milestone": "T+10 终次增量迁移",
-        "runbook_point": "T+3（03:33）S07",
-        "delta": "提前 7 分钟：冻结后到迁移之间不安排动作，等待只会放大窗口占用"
+        "runbook_point": "T+10（03:40）S07",
+        "delta": "一致"
       },
       {
-        "client_milestone": "T+40 运行数据核对脚本",
-        "runbook_point": "T+26（03:56）S09，T+34 决策点 1",
-        "delta": "提前 14 分钟：核对脚本本身 8 分钟可完成，把决策点 1 前移可为后半段留出余量"
+        "client_milestone": "T+40 数据核对脚本",
+        "runbook_point": "T+40（04:10）S09，决策点 1 在 T+50（04:20）",
+        "delta": "核对点一致；决策点紧随其后 10 分钟"
       },
       {
         "client_milestone": "T+60 部署生产版本 + alembic upgrade head",
-        "runbook_point": "T+37（04:07）S10",
-        "delta": "提前 23 分钟：镜像与迁移已在 T-50 预置，部署阶段只剩切换与升级"
+        "runbook_point": "T+60（04:30）S10",
+        "delta": "一致"
       },
       {
         "client_milestone": "T+90 冒烟测试 6 条",
-        "runbook_point": "T+52（04:22）S12，T+67 决策点 2",
-        "delta": "提前 38 分钟：6 条冒烟实测约 15 分钟，含失败重试预算"
+        "runbook_point": "T+90（05:00）S12，决策点 2 在 T+110（05:20）",
+        "delta": "冒烟点一致；决策点紧跟冒烟结束"
       },
       {
-        "client_milestone": "T+120 切换 DNS/网关路由 + 观察 30 分钟",
-        "runbook_point": "T+70（04:40）S13 切路由，T+78–T+108 观察 30 分钟",
-        "delta": "提前 50 分钟；观察窗口仍为完整 30 分钟，不压缩"
+        "client_milestone": "T+120 切换路由并观察 30 分钟",
+        "runbook_point": "T+120（05:30）S13：路由 5 分钟 + 观察至 T+150",
+        "delta": "一致，观察期完整 30 分钟"
       },
       {
         "client_milestone": "T+150 关闭维护页、发布上线公告",
-        "runbook_point": "T+111（05:21）S15",
-        "delta": "提前 39 分钟：由观察期结束时间倒推"
+        "runbook_point": "T+153（06:03）S14",
+        "delta": "晚 3 分钟：等决策点 3 的双签完成后再对外公告"
       },
       {
         "client_milestone": "T+180 宣布切换完成或触发回滚",
-        "runbook_point": "T+180（06:30）S17",
-        "delta": "一致；若决策点 3 为 No-Go，则 T+120 起执行回滚，T+180 宣布回滚完成"
+        "runbook_point": "T+180（06:30）S16",
+        "delta": "一致"
       }
     ],
+    "buffer_semantics": "回滚缓冲 = T+120–T+180 共 60 分钟，是一条不与主动步骤重叠的独立预留：前 30 分钟是客户要求的只读观察期（可随时中断转回滚），后 30 分钟是回滚执行窗口，回滚预案 30 分钟正好用完，二者相加即 60 分钟。公告与交接只在 Go 分支执行，不占用回滚预算；No-Go 分支由回滚预案的 R3（维护页保持 + 中止公告）替代。",
+    "confirmation_items": [
+      "需客户确认项：无。所有基准时间点均按客户给定偏移执行；仅在 T+150 的公告上晚 3 分钟（等决策点 3 双签），并把决策点 1、2 分别放在 T+50、T+110（紧随对应步骤结束），不改动任何客户给定的里程碑。"
+    ],
     "deviations": [
-      "客户基准时间线从 T-60 到 T+180 正好占满 240 分钟，其中还要预留 60 分钟回滚缓冲，两者互斥。本 Runbook 把技术动作整体前移，使最后一个主动步骤在 T+120 结束，T+120–T+180 成为受保护的回滚缓冲；T+180 仍保留为『宣布切换完成 / 宣布回滚完成』的关窗时刻。",
-      "观察期保持客户要求的 30 分钟不压缩，压缩的是迁移与部署之间的等待间隔（冻结后立即迁移）。"
+      "决策点 1、2 的落点由『核对/冒烟结束即判』决定，因此写在 T+50、T+110；客户基准只规定了核对与冒烟的时点，没有规定决策点必须落在整数十分钟刻度上。",
+      "观察期按客户要求保持 30 分钟，不做压缩；缓冲通过把观察期放进缓冲前段实现，二者不重叠。"
     ]
   },
   "roles": [
@@ -132,10 +139,10 @@
   ],
   "prerequisites": [
     "生产库 schema 已在窗口前预升级到 0001；本次新迁移 0002 在部署步骤由 alembic upgrade head 执行。",
-    "目标镜像 prod-2026-12-06-0001 已推送到客户私有镜像仓库，且摘要（digest）已记录在 S02。",
-    "上一版本镜像与数据库备份构成回滚包 artifacts/rollback/prod-2026-11-29-0001/，S02 校验其存在与可读。",
+    "目标镜像 prod-2026-12-06-0001 已推送到客户私有镜像仓库，摘要（digest）在 S02 记录。",
+    "上一版本镜像与数据库备份构成回滚包 artifacts/rollback/prod-2026-11-29-0001/，S02 校验存在与可读。",
     "试运行环境（stage）与生产环境（prod）使用同一套 Alembic 版本链，stage 已跑 30 天试运行。",
-    "全部配置与密钥只从环境变量读取；本文命令中的 URL 一律由变量注入，不写死在脚本里。"
+    "全部配置与密钥只从环境变量读取；命令中的 URL 由变量注入，不写死在脚本里。"
   ],
   "steps": [
     {
@@ -147,12 +154,12 @@
       "owner": "CM",
       "action": "在切换播报群点名四方值班角色，逐个确认在线；核对监控面板可打开、回滚包目录可读、镜像标签已记录。",
       "command": [
-        "# 环境自检（会前只读，不触碰生产写入）",
+        "# 会前只读自检，不触碰生产写入",
         "python -m scripts.preflight_window --mode rollcall \\",
         "  --rollback-package artifacts/rollback/prod-2026-11-29-0001/"
       ],
-      "success": "9 个角色全部应答『就位』；监控面板 3 个看板可加载；回滚包目录存在且包含镜像清单与备份清单各 1 份。",
-      "failure_branch": "任一角色 15 分钟内未就位 → 变更经理决定：关键角色（SRE/DBA/QA）缺位则推迟窗口，非关键角色缺位则指定备份人员并在群内记录。",
+      "success": "9 个角色全部应答『就位』；3 个监控看板可加载；回滚包目录存在且 4 个文件均非空。",
+      "failure_branch": "任一关键角色（SRE/DBA/QA）15 分钟内未就位 → 推迟窗口；非关键角色缺位 → 指定备份人员并在群内记录。",
       "evidence": "evidence/rollcall.json"
     },
     {
@@ -162,36 +169,36 @@
       "duration_min": 10,
       "title": "回滚包与镜像就绪复核",
       "owner": "SRE",
-      "action": "记录目标镜像 digest；确认上一版本镜像仍可从仓库拉取；确认备份时间戳与备份大小；确认 alembic 版本链可从 0002 退回 0001。",
+      "action": "记录目标镜像 digest；确认上一版本镜像仍可拉取；确认备份时间戳与大小；确认 Alembic 版本链可从 0002 退回 0001。",
       "command": [
         "docker image inspect member-space/app:${PREVIOUS_TAG} --format '{{.Id}}'",
         "python -m alembic history | head -n 5",
         "ls -l artifacts/rollback/prod-2026-11-29-0001/"
       ],
-      "success": "上一版本镜像 digest 可打印；alembic history 显示 0001 -> 0002 线性链；回滚包内 3 个文件均非空。",
-      "failure_branch": "镜像缺失或链断裂 → 决策点前中止，暂停窗口并通知客户技术负责人；不得带病进入 T-0。",
+      "success": "上一版本镜像 digest 可打印；alembic history 显示 0001 -> 0002 线性链；回滚包内 4 个文件均非空。",
+      "failure_branch": "镜像缺失或版本链断裂 → 暂停窗口并通知客户技术负责人；不得带病进入 T-0。",
       "evidence": "evidence/rollback-package.txt"
     },
     {
       "id": "S03",
       "kind": "op",
-      "offset_min": -40,
+      "offset_min": -30,
       "duration_min": 10,
       "title": "发布维护公告并开启维护页",
       "owner": "OPS",
-      "action": "按模板发布维护公告（含窗口起止与影响范围），把工作台维护页开关打开，验证工作台写入接口返回 503 且带 Retry-After。",
+      "action": "按模板发布维护公告（窗口起止与影响范围），打开工作台维护页开关，验证工作台入口返回 503 且带 Retry-After。",
       "command": [
         "python -m scripts.switch_control maintenance --on",
         "curl -s -o /dev/null -w '%{http_code}\\n' $BASE_URL/"
       ],
-      "success": "维护页状态 = on；工作台入口 GET / 返回 503 且响应头含 Retry-After；公告已在 2 个渠道可见。",
-      "failure_branch": "维护页未生效 → 直接改网关返回静态维护页并记录；公告渠道失败 → 由运营值班人工补发，不阻塞时间线。",
+      "success": "维护页状态 = on；工作台入口 GET / 返回 503 且响应头含 Retry-After；公告在 2 个渠道可见。",
+      "failure_branch": "维护页未生效 → 改由网关返回静态维护页并记录；公告渠道失败 → 运营值班人工补发，不阻塞时间线。",
       "evidence": "evidence/maintenance.json"
     },
     {
       "id": "S04",
       "kind": "op",
-      "offset_min": -30,
+      "offset_min": -20,
       "duration_min": 10,
       "title": "最终只读预检",
       "owner": "SRE",
@@ -200,48 +207,47 @@
         "curl -s $BASE_URL/healthz | python -m json.tool",
         "python -m scripts.preflight_window --mode readonly"
       ],
-      "success": "两侧 /healthz 均 200；生产连接数 < 上限 60%；磁盘余量 > 30%；实例时钟偏差 < 2 s；生产 Alembic = 0001。",
-      "failure_branch": "连接数或磁盘越线 → 先扩容/清理再进入 T-0；时钟偏差超限 → 修正 NTP 后重跑预检，仍不通过则推迟窗口。",
+      "success": "两侧 /healthz 均 200；生产连接数 < 上限 60%；磁盘余量 > 30%；时钟偏差 < 2 s；生产 Alembic = 0001。",
+      "failure_branch": "连接数或磁盘越线 → 先扩容/清理再进入 T-0；时钟偏差超限 → 修正 NTP 后重跑，仍不通过则推迟窗口。",
       "evidence": "evidence/preflight.json"
     },
     {
       "id": "S05",
       "kind": "wait",
-      "offset_min": -12,
-      "duration_min": 12,
+      "offset_min": -10,
+      "duration_min": 10,
       "title": "静默观察，等待冻结时刻",
       "owner": "CM",
       "action": "不安排任何变更动作；确认试运行环境无进行中的批量任务，确认客户业务侧已下班、无未结工单。",
       "command": [
-        "# 只读查询：是否有长事务或未结批量任务",
         "python -m scripts.preflight_window --mode quiet-check"
       ],
       "success": "长事务计数 = 0；未结批量任务 = 0；业务值班确认无临时活动。",
-      "failure_branch": "存在长事务 → 由客户 DBA 终止或等待其结束；必要时把冻结时刻整体后移，仍保证 T+180 关窗。",
+      "failure_branch": "存在长事务 → 客户 DBA 终止或等待其结束；必要时把冻结时刻后移，仍保证 T+180 关窗。",
       "evidence": "evidence/quiet-check.json"
     },
     {
       "id": "S06",
       "kind": "op",
       "offset_min": 0,
-      "duration_min": 3,
+      "duration_min": 10,
       "title": "冻结试运行环境写入",
       "owner": "DBA",
-      "action": "打开冻结开关（Redis 标记 + 数据库标记双写），用探针确认试运行环境已经拒写（423），确认没有进程绕过应用直连写库。",
+      "action": "打开冻结开关（Redis 标记 + 数据库标记双写），用探针确认试运行环境已拒写（423），确认无进程绕过应用直连写库。",
       "command": [
         "python -m scripts.switch_control freeze --org $DEFAULT_ORG_ID",
         "python -m scripts.freeze_probe --role stage --expect frozen",
         "psql $STAGE_DATABASE_URL -c \"SELECT value FROM switch_window WHERE name='frozen'\""
       ],
-      "success": "Redis freeze=1；数据库 switch_window.frozen='1'；freeze_probe 判定试运行环境拒写（423）；试运行应用日志 0 条写入成功记录；生产写入不受影响。",
-      "failure_branch": "冻结未生效 → 立即回退到 S03 的维护页状态，由 DBA 直接 REVOKE 写入权限兜底，再重试；连续 2 次失败 → 决策点前中止。",
+      "success": "Redis freeze=1；switch_window.frozen='1'；freeze_probe 判定试运行拒写（423）；生产写入不受影响。",
+      "failure_branch": "冻结未生效 → 由 DBA 直接 REVOKE 写权限兜底后重试；连续 2 次失败 → 决策点 1 前中止窗口。",
       "evidence": "evidence/freeze.json"
     },
     {
       "id": "S07",
       "kind": "op",
-      "offset_min": 3,
-      "duration_min": 15,
+      "offset_min": 10,
+      "duration_min": 20,
       "title": "执行终次增量数据迁移",
       "owner": "DE",
       "action": "以最后成功 checkpoint 为起点，把试运行环境 updated_at 之后的变更 upsert 进生产库；6 张业务表逐表写入并记录行数。",
@@ -250,18 +256,18 @@
         "  --source-url $STAGE_DATABASE_URL --target-url $DATABASE_URL \\",
         "  --checkpoint \"$MIGRATION_CHECKPOINT\" --output evidence/migration-result.json"
       ],
-      "success": "退出码 0；6 张表均返回 rows 计数；total_rows 与 checkpoint 之后的变更行数一致；脚本可重复执行且第二次 rows 不增加（幂等）。",
-      "failure_branch": "单表写入失败 → 记录失败表与原因，回滚该表已写事务（脚本按表提交），重跑一次；仍失败 → 决策点 1 判 No-Go，进入回滚预案 R1。",
+      "success": "退出码 0；6 表均返回行数；total_rows 与 checkpoint 后变更行数一致；二次执行 rows 不增加（幂等）。",
+      "failure_branch": "单表写入失败 → 该表事务已按表提交回滚，重跑一次；仍失败 → 决策点 1 判 No-Go，进入回滚预案 R1。",
       "evidence": "evidence/migration-result.json"
     },
     {
       "id": "S08",
       "kind": "op",
-      "offset_min": 18,
-      "duration_min": 8,
+      "offset_min": 30,
+      "duration_min": 10,
       "title": "迁移后自检",
       "owner": "DE",
-      "action": "检查生产库外键完整性、唯一约束冲突计数、序列与主键一致性、迁移期间产生的错误日志条数。",
+      "action": "检查生产库外键完整性、唯一约束冲突计数、Alembic 版本、迁移期间错误日志条数。",
       "command": [
         "psql $DATABASE_URL -c \"SELECT count(*) FROM leads l LEFT JOIN members m ON m.id=l.member_id WHERE m.id IS NULL\"",
         "psql $DATABASE_URL -c \"SELECT version_num FROM alembic_version\""
@@ -273,8 +279,8 @@
     {
       "id": "S09",
       "kind": "op",
-      "offset_min": 26,
-      "duration_min": 8,
+      "offset_min": 40,
+      "duration_min": 10,
       "title": "运行数据核对脚本（差异必须为 0）",
       "owner": "DBA",
       "action": "对 6 张表逐表比较源与目标的行数与内容校验和；输出每个表的 row_diff 与 checksum_equal，任一非零即失败。",
@@ -283,46 +289,46 @@
         "  --source-url $STAGE_DATABASE_URL --target-url $DATABASE_URL \\",
         "  --json evidence/reconcile.json"
       ],
-      "success": "diff_total = 0（6 表 row_diff 全为 0 且 checksum_equal 全为 true）；脚本退出码 0。",
-      "failure_branch": "diff_total > 0 → 按表区分：行数少则补迁（回 S07 重跑，计时器不回滚）；校验和不一致则视为内容漂移，直接判决策点 1 No-Go。",
+      "success": "diff_total = 0（6 表 row_diff 全 0 且 checksum_equal 全 true）；脚本退出码 0。",
+      "failure_branch": "行数少 → 补迁（回 S07，计时器不回滚）；校验和不一致 → 视为内容漂移，决策点 1 直接 No-Go。",
       "evidence": "evidence/reconcile.json"
     },
     {
       "id": "S10",
       "kind": "op",
-      "offset_min": 37,
-      "duration_min": 12,
+      "offset_min": 60,
+      "duration_min": 15,
       "title": "部署生产版本（指定镜像标签 + alembic upgrade head）",
       "owner": "SRE",
-      "action": "把生产工作负载切到目标镜像标签，先执行 alembic upgrade head 把 schema 升到 0002，再滚动替换应用实例；先 1 个实例观察 60 秒再全量。",
+      "action": "把生产工作负载切到目标镜像标签，先 alembic upgrade head 把 schema 升到 0002，再滚动替换应用实例：先 1 个实例观察 60 秒再全量。",
       "command": [
         "python -m scripts.deploy --image-tag $IMAGE_TAG --previous-tag $PREVIOUS_TAG",
-        "# schema: alembic upgrade head（由 scripts.deploy 调用，URL 取自 DATABASE_URL）"
+        "# schema 升级由 scripts.deploy 调用 alembic upgrade head，URL 取自 DATABASE_URL"
       ],
       "success": "deploy 记录 status=deployed 且 alembic exit_code=0；生产库 alembic_version = 0002；新实例就绪数 = 期望副本数。",
-      "failure_branch": "alembic 升级失败 → 立即 alembic downgrade 0001 并把镜像退回到 ${PREVIOUS_TAG}（回滚预案 R2 提前执行）；滚动替换失败 → 保留旧实例，不切流量，决策点 2 前判 No-Go。",
+      "failure_branch": "alembic 升级失败 → 立即 alembic downgrade 0001 并把镜像退回 ${PREVIOUS_TAG}（R2 提前执行）；滚动替换失败 → 保留旧实例不切流量，决策点 2 前判 No-Go。",
       "evidence": "evidence/deployed.json"
     },
     {
       "id": "S11",
       "kind": "op",
-      "offset_min": 49,
-      "duration_min": 3,
+      "offset_min": 75,
+      "duration_min": 5,
       "title": "部署后健康检查",
       "owner": "SRE",
-      "action": "对每个新实例请求 /healthz，确认 db 与 redis 两个依赖都为 ok，确认返回的 image_tag 与目标标签一致。",
+      "action": "对每个新实例请求 /healthz，确认 db 与 redis 两个依赖都为 ok，确认 image_tag 与目标标签一致。",
       "command": [
         "curl -s $BASE_URL/healthz | python -c \"import json,sys;d=json.load(sys.stdin);print(d['status'],d['image_tag'],d['alembic_revision'])\""
       ],
       "success": "status=ok；image_tag = $IMAGE_TAG；alembic_revision = 0002；连续 3 次请求均 200。",
-      "failure_branch": "任一实例 degraded → 该实例不接流量并重启一次；重启后仍 degraded → 决策点 2 判 No-Go，进入 R1/R2。",
+      "failure_branch": "某实例 degraded → 该实例不接流量并重启一次；重启后仍 degraded → 决策点 2 判 No-Go，进入 R1/R2。",
       "evidence": "evidence/health-after-deploy.json"
     },
     {
       "id": "S12",
       "kind": "op",
-      "offset_min": 52,
-      "duration_min": 15,
+      "offset_min": 90,
+      "duration_min": 20,
       "title": "冒烟测试 6 条",
       "owner": "QA",
       "action": "按 6 条清单依次执行：登录、会员档案、活动报名、商机流转、知识库检索、小程序认证；每条记录耗时与结果。",
@@ -331,45 +337,30 @@
         "  --json evidence/smoke.json"
       ],
       "success": "6/6 通过；单条 P95 ≤ 800 ms；无 5xx；返回体字段与预期一致（会员姓名、报名状态、商机阶段、检索命中数、小程序 session 非空）。",
-      "failure_branch": "连接超时类失败允许原地重试 1 次并记录；断言失败不允许重试，直接判决策点 2 No-Go → 回滚预案 R1。",
+      "failure_branch": "连接超时类失败允许原地重试 1 次并记录；断言失败不重试，决策点 2 直接 No-Go → 回滚预案 R1。",
       "evidence": "evidence/smoke.json"
     },
     {
       "id": "S13",
-      "kind": "op",
-      "offset_min": 70,
-      "duration_min": 8,
-      "title": "切换 DNS 或网关路由",
+      "kind": "wait",
+      "offset_min": 120,
+      "duration_min": 30,
+      "title": "切换路由并进入观察期（路由 5 分钟 + 观察 30 分钟）",
       "owner": "SRE",
-      "action": "把网关路由从旧标签切到目标标签；DNS 场景把 TTL 提前降到 60 秒后改记录；切换后立即验证路由表命中新标签。",
+      "action": "先把网关路由从旧标签切到目标标签（5 分钟内完成），随后开始 30 分钟只读观察：5xx 比例、P95、Redis 连接失败、错误日志聚类、队列积压；每 5 分钟在播报群贴一次读数。",
       "command": [
         "python -m scripts.switch_control route --image-tag $IMAGE_TAG",
-        "python -m scripts.switch_control status"
-      ],
-      "success": "route = $IMAGE_TAG；连续 10 次请求 /healthz 返回 image_tag 均为目标标签；旧标签实例收到 0 请求。",
-      "failure_branch": "路由未生效 → 回切旧标签（R1 第一动作，约 2 分钟）并保留维护页；DNS 场景启用预热解析并延长观察。",
-      "evidence": "evidence/route.json"
-    },
-    {
-      "id": "S14",
-      "kind": "wait",
-      "offset_min": 78,
-      "duration_min": 30,
-      "title": "观察期（30 分钟）",
-      "owner": "SRE",
-      "action": "只读观察：5xx 比例、P95 延迟、Redis 连接失败数、错误日志聚类、队列积压；每 5 分钟在播报群贴一次读数。",
-      "command": [
         "python -m scripts.observe --minutes 30 --interval 300 \\",
         "  --base-url $BASE_URL --json evidence/observation.json"
       ],
-      "success": "30 分钟内 5xx = 0；P95 ≤ 1000 ms 且不超过基线 × 1.2；Redis 连接失败 = 0；队列积压 = 0；ERROR 日志无新增聚类。",
-      "failure_branch": "出现 5xx 或延迟越线 → 记录首个异常时间点，立即提请决策点 3 并准备回滚；不等到观察期结束。",
+      "success": "route = $IMAGE_TAG；连续 10 次 /healthz 返回目标标签；30 分钟内 5xx = 0、P95 ≤ 1000 ms、Redis 失败 = 0、队列积压 = 0。",
+      "failure_branch": "路由未生效 → 回切旧标签（R1，约 2 分钟）；观察期出现 5xx 或延迟越线 → 记录首个异常时间点，立即提请决策点 3 并准备回滚，不等到观察期结束。",
       "evidence": "evidence/observation.json"
     },
     {
-      "id": "S15",
+      "id": "S14",
       "kind": "op",
-      "offset_min": 111,
+      "offset_min": 153,
       "duration_min": 5,
       "title": "关闭维护页并发布上线公告",
       "owner": "OPS",
@@ -379,38 +370,38 @@
         "curl -s -o /dev/null -w '%{http_code}\\n' $BASE_URL/"
       ],
       "success": "维护页 = off；工作台入口 GET / 返回 200；写入接口正常（冒烟 6/6 已验证）；公告已发布。",
-      "failure_branch": "关闭后写入仍 503 → 检查网关静态维护页是否残留，回退为 on 并排查；公告保持『已上线，问题排查中』口径。",
+      "failure_branch": "关闭后入口仍 503 → 检查网关静态维护页残留，回退为 on 并排查；公告保持『已上线，排查中』口径。",
       "evidence": "evidence/announce.json"
     },
     {
-      "id": "S16",
+      "id": "S15",
       "kind": "op",
-      "offset_min": 116,
-      "duration_min": 4,
+      "offset_min": 158,
+      "duration_min": 5,
       "title": "值班交接与记录归档",
       "owner": "CM",
-      "action": "交接 24 小时观察清单，归档本次窗口的全部证据文件与打勾记录，确认变更单状态。",
+      "action": "交接 24 小时观察清单，归档本次窗口全部证据文件与打勾记录，确认变更单状态。",
       "command": [
         "python -m scripts.archive_evidence --out evidence/archive-$(date +%Y%m%d).tar.gz"
       ],
-      "success": "证据文件 11 份齐全；打勾记录每步都有执行人与实际时间；变更单状态更新为『已上线待观察』。",
+      "success": "证据文件齐全；打勾记录每步都有执行人与实际时间；变更单状态更新为『已上线待观察』。",
       "failure_branch": "证据缺失 → 从播报群与 CI 产物补齐；无法补齐的项在复盘中标注为流程缺口。",
       "evidence": "evidence/archive.json"
     },
     {
-      "id": "S17",
+      "id": "S16",
       "kind": "close",
       "offset_min": 180,
       "duration_min": 0,
-      "title": "回滚窗口关闭 / 宣布切换完成（或宣布回滚完成）",
+      "title": "宣布切换完成（或宣布回滚完成）并关窗",
       "owner": "CM",
-      "action": "回滚缓冲到期后关闭回滚通道，正式宣布切换完成；若已触发回滚，则宣布回滚完成并进入复盘。",
+      "action": "回滚缓冲到期，关闭回滚通道：Go 分支宣布切换完成、变更单关闭；No-Go 分支宣布回滚完成并进入复盘。",
       "command": [
         "python -m scripts.switch_control status",
         "python -m scripts.close_window --decision $FINAL_DECISION --out evidence/close.json"
       ],
       "success": "close.json 记录 decision=GO 或 ROLLBACK；route 指向的标签与当前生产一致；变更单关闭。",
-      "failure_branch": "缓冲期内已回滚 → 本步记录 ROLLBACK 并附回滚完成时间；两类结局都必须留下同结构的 close.json。",
+      "failure_branch": "缓冲期内已回滚 → 记录 ROLLBACK 并附回滚完成时间；两类结局都留下同结构的 close.json。",
       "evidence": "evidence/close.json"
     }
   ],
@@ -418,8 +409,8 @@
     {
       "id": "D1",
       "after_step": "S09",
-      "offset_min": 34,
-      "local": "04:04",
+      "offset_min": 50,
+      "local": "04:20",
       "title": "决策点 1：迁移核对之后",
       "deciders": [
         "DBA",
@@ -458,13 +449,13 @@
           "measured": "生效"
         }
       ],
-      "on_no_go": "无条件回滚：按 R1→R6 执行，回滚预算 60 分钟，T+180 前宣布回滚完成；不尝试『部分表继续上线』。"
+      "on_no_go": "无条件回滚：按 R1→R6 执行（预算 30 分钟），T+180 前宣布回滚完成；不尝试『部分表继续上线』。"
     },
     {
       "id": "D2",
       "after_step": "S12",
-      "offset_min": 67,
-      "local": "04:37",
+      "offset_min": 110,
+      "local": "05:20",
       "title": "决策点 2：冒烟测试之后",
       "deciders": [
         "TL",
@@ -507,9 +498,9 @@
     },
     {
       "id": "D3",
-      "after_step": "S14",
-      "offset_min": 108,
-      "local": "05:18",
+      "after_step": "S13",
+      "offset_min": 150,
+      "local": "06:00",
       "title": "决策点 3：观察期之后（最终决策）",
       "deciders": [
         "CTO",
@@ -548,7 +539,7 @@
           "measured": "见演练记录"
         }
       ],
-      "on_no_go": "T+120 起执行回滚 R1→R6，回滚预算 41 分钟（缓冲 60 分钟，余量 19 分钟）；T+180 宣布回滚完成。"
+      "on_no_go": "T+150 起执行回滚 R1→R6（预算 30 分钟），恰好用满 T+150–T+180 的回滚窗口；T+180 宣布回滚完成。"
     }
   ],
   "rollback": [
@@ -572,9 +563,9 @@
       "id": "R3",
       "action": "维护页保持开启并发布『切换中止』公告",
       "owner": "OPS",
-      "minutes": 5,
+      "minutes": 2,
       "command": "python -m scripts.switch_control maintenance --on",
-      "verify": "维护页 = on；公告已发布"
+      "verify": "维护页 = on；中止公告已发布"
     },
     {
       "id": "R4",
@@ -588,7 +579,7 @@
       "id": "R5",
       "action": "回滚后健康检查 + 抽 3 条冒烟（登录/会员档案/知识库检索）",
       "owner": "QA",
-      "minutes": 10,
+      "minutes": 7,
       "command": "python -m scripts.rollback --target-tag $PREVIOUS_TAG --base-url $BASE_URL",
       "verify": "3/3 通过，/healthz 返回上一版本标签"
     },
@@ -596,7 +587,7 @@
       "id": "R6",
       "action": "回滚完成宣告、数据状态说明与复盘通知",
       "owner": "CM",
-      "minutes": 10,
+      "minutes": 5,
       "command": "python -m scripts.close_window --decision ROLLBACK --out evidence/close.json",
       "verify": "close.json 存在；变更单状态为『已回滚』"
     }

@@ -10,7 +10,7 @@
 ```text
 ============================= test session starts =============================
 platform win32 -- Python 3.14.0, pytest-9.2.0, pluggy-1.7.0
-Using --randomly-seed=904876728
+Using --randomly-seed=579539065
 rootdir: C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-2918
 configfile: pytest.ini
 testpaths: tests
@@ -18,14 +18,14 @@ plugins: anyio-4.15.1, hypothesis-6.170.28, asyncio-1.5.0, cov-7.1.0, randomly-5
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
 collected 30 items
 
-tests\test_gantt.py ...                                                  [ 10%]
-tests\test_verify_counts.py ....                                         [ 23%]
-tests\test_runbook_docs.py ....                                          [ 36%]
-tests\test_app_smoke_api.py ..                                           [ 43%]
-tests\test_freeze_guard.py ....                                          [ 56%]
-tests\test_migration_idempotent.py ..                                    [ 63%]
-tests\test_timeline.py .......                                           [ 86%]
-tests\test_rehearsal_record.py ....                                      [100%]
+tests\test_rehearsal_record.py ....                                      [ 13%]
+tests\test_timeline.py .......                                           [ 36%]
+tests\test_freeze_guard.py ....                                          [ 50%]
+tests\test_runbook_docs.py ....                                          [ 63%]
+tests\test_verify_counts.py ....                                         [ 76%]
+tests\test_migration_idempotent.py ..                                    [ 83%]
+tests\test_app_smoke_api.py ..                                           [ 90%]
+tests\test_gantt.py ...                                                  [100%]
 
 ============================== warnings summary ===============================
 ..\..\..\..\..\AppData\Local\Programs\Python\Python314\Lib\site-packages\fastapi\testclient.py:1
@@ -33,5 +33,5 @@ tests\test_rehearsal_record.py ....                                      [100%]
     from starlette.testclient import TestClient as TestClient  # noqa
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================== 30 passed, 1 warning in 2.92s ========================
+======================== 30 passed, 1 warning in 2.74s ========================
 ```
