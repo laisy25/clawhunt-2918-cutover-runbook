@@ -1,0 +1,11 @@
+{
+  "route": "prod-2026-12-06-0001-rehearsal",
+  "observed": [
+    "prod-2026-12-06-0001-rehearsal",
+    "prod-2026-12-06-0001-rehearsal",
+    "prod-2026-12-06-0001-rehearsal",
+    "prod-2026-12-06-0001-rehearsal",
+    "prod-2026-12-06-0001-rehearsal"
+  ],
+  "ok": true
+}

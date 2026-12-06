@@ -1,0 +1,6 @@
+{
+  "decision": "GO",
+  "route_image_tag": "prod-2026-12-06-0001-rehearsal",
+  "closed_at": "2026-12-06T01:40:01.269397+00:00",
+  "rollback_channel_open": false
+}

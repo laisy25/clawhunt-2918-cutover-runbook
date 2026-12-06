@@ -1,0 +1,21 @@
+step,title,owner,planned_offset_min,planned_duration_min,actual_start,actual_end,actual_minutes,ticked,detail
+S01,召集与就位确认,变更经理,-60,10,09:39:25,09:39:25,0.0,☑,{"rollback_package": "artifacts/rollback/prod-2026-11-29-0001/"； "acknowledged": 9}
+S02,回滚包与镜像就绪复核,运维工程师,-50,10,09:39:25,09:39:25,0.0,☑,{"previous_tag": "prod-2026-11-29-0001-rehearsal"； "alembic_chain": "0001 -> 0002"； "package_files": 4}
+S03,发布维护公告并开启维护页,运营值班,-40,10,09:39:25,09:39:27,0.03,☑,{"maintenance": true； "entry_status": 503； "retry_after": "300"； "ok": true}
+S04,最终只读预检,运维工程师,-30,10,09:39:27,09:39:28,0.03,☑,{"healthz": {"http": 200； "body": {"status": "ok"； "image_tag": "prod-2026-12-06-0001-rehearsal"； "alembic_revision": "0001"； "checks": {"db": true； "redis": true}； "checked_at": "
+S05,静默观察，等待冻结时刻,变更经理,-12,12,09:39:28,09:39:28,0.0,☑,{"long_transactions": 0； "open_batches": 0}
+S06,冻结试运行环境写入,数据库管理员,0,3,09:39:28,09:39:34,0.09,☑,{"freeze": true； "stage_probe_exit": 0； "prod_probe_exit": 0； "exit": 0； "ok": true}
+S07,执行终次增量数据迁移,数据工程师,3,15,09:39:34,09:39:35,0.02,☑,{"checkpoint": "1970-01-01T00:00:00+00:00"； "tables": {"members": {"rows": 5； "max_updated_at": "2026-12-06 09:39:21.980772+08:00"}； "activities": {"rows": 2； "max_updated_at": "20
+S08,迁移后自检,数据工程师,18,8,09:39:35,09:39:36,0.02,☑,{"orphan_fk": 0； "alembic_version": "0001"； "error_log_lines": 0； "ok": true}
+S09,运行数据核对脚本（差异必须为 0）,数据库管理员,26,8,09:39:36,09:39:38,0.03,☑,{"tables": {"members": {"source_rows": 5； "target_rows": 5； "row_diff": 0； "checksum_equal": true}； "activities": {"source_rows": 2； "target_rows": 2； "row_diff": 0； "checksum_equa
+D1,决策点 1：迁移核对之后,数据库管理员,34,3,09:39:38,09:39:38,0.0,☑,{"reconcile_diff_zero": {"ok": true； "value": 0}； "migration_rows": {"ok": true； "value": 17}； "alembic_at_0001": {"ok": true； "value": "0001"}}
+S10,部署生产版本（指定镜像标签 + alembic upgrade head）,运维工程师,37,12,09:39:38,09:39:40,0.04,☑,{"image_tag": "prod-2026-12-06-0001-rehearsal"； "previous_tag": "prod-2026-11-29-0001-rehearsal"； "started_at": "2026-12-06T01:39:38.803206+00:00"； "alembic": {"exit_code": 0； "tai
+S11,部署后健康检查,运维工程师,49,3,09:39:40,09:39:41,0.01,☑,{"status": "ok"； "image_tag": "prod-2026-12-06-0001-rehearsal"； "alembic_revision": "0002"； "ok": true}
+S12,冒烟测试 6 条,测试负责人,52,15,09:39:41,09:39:42,0.02,☑,{"passed": 6； "total": 6； "worst_ms": 41.6}
+D2,决策点 2：冒烟测试之后,交付方技术负责人,67,3,09:39:43,09:39:43,0.0,☑,{"smoke_six_of_six": {"ok": true； "value": 6}； "smoke_worst_ms": {"ok": true； "value": 41.6}； "deploy_record": {"ok": true； "value": "deployed"}； "alembic_at_0002": {"ok": true； "v
+S13,切换 DNS 或网关路由,运维工程师,70,8,09:39:43,09:39:47,0.07,☑,{"route": "prod-2026-12-06-0001-rehearsal"； "observed": ["prod-2026-12-06-0001-rehearsal"； "prod-2026-12-06-0001-rehearsal"； "prod-2026-12-06-0001-rehearsal"； "prod-2026-12-06-0001
+S14,观察期（30 分钟）,运维工程师,78,30,09:39:47,09:39:58,0.18,☑,{"production_window_minutes": 30.0； "wall_clock_seconds": 10.0； "samples": 5； "requests": 15； "p50_ms": 2.7； "p95_ms": 4.5； "five_xx": 0； "five_xx_pct": 0.0； "redis_failures": 0； "
+D3,决策点 3：观察期之后（最终决策）,客户技术负责人,108,3,09:39:58,09:39:58,0.0,☑,{"five_xx_zero": {"ok": true； "value": 0}； "p95_under_budget": {"ok": true； "value": 4.5}； "redis_failures_zero": {"ok": true； "value": 0}}
+S15,关闭维护页并发布上线公告,运营值班,111,5,09:39:58,09:40:00,0.03,☑,{"maintenance": false； "entry_status": 200； "retry_after": null； "ok": true}
+S16,值班交接与记录归档,变更经理,116,4,09:40:00,09:40:00,0.0,☑,{"archive": "evidence\\archive-rehearsal.tar.gz"； "bytes": 2044； "files": ["deployed.json"； "freeze.json"； "health-after-deploy.json"； "maintenance.json"； "migration-result.json"； 
+S17,回滚窗口关闭 / 宣布切换完成（或宣布回滚完成）,变更经理,180,0,09:40:00,09:40:01,0.01,☑,{"decision": "GO"； "route_image_tag": "prod-2026-12-06-0001-rehearsal"； "closed_at": "2026-12-06T01:40:01.269397+00:00"； "rollback_channel_open": false}

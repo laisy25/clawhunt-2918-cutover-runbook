@@ -1,0 +1,10 @@
+{
+  "package": "prod-2026-11-29-0001",
+  "built_at": "2026-11-29T02:10:00Z",
+  "image": "registry.local/member-space/app:prod-2026-11-29-0001",
+  "image_digest": "sha256:6d1f0b7c9a2e4d8f5b3c1a0e9d7c6b5a4f3e2d1c0b9a8f7e6d5c4b3a2f1e0d9c",
+  "alembic_revision": "0001",
+  "db_backup": "backup-2026-11-29T02:00:00Z.dump",
+  "rollback_order": ["R1-route-back", "R2-alembic-down", "R3-maintenance-on", "R4-unfreeze"],
+  "notes": "fictional rehearsal package; no customer data"
+}

@@ -1,0 +1,39 @@
+{
+  "started_at": "2026-12-06T01:40:01.310640+00:00",
+  "finished_at": "2026-12-06T01:40:10.547628+00:00",
+  "seconds": 9.24,
+  "steps": [
+    {
+      "step": "R1-route-back",
+      "ok": true,
+      "at": "2026-12-06T01:40:01.310645+00:00",
+      "seconds": 1.18
+    },
+    {
+      "step": "R2-alembic-down",
+      "ok": true,
+      "at": "2026-12-06T01:40:02.489950+00:00",
+      "seconds": 1.97
+    },
+    {
+      "step": "R3-maintenance-on",
+      "ok": true,
+      "at": "2026-12-06T01:40:04.462397+00:00",
+      "seconds": 1.27
+    },
+    {
+      "step": "R4-unfreeze",
+      "ok": true,
+      "at": "2026-12-06T01:40:05.736659+00:00",
+      "seconds": 1.73
+    },
+    {
+      "step": "R5-health",
+      "ok": true,
+      "at": "2026-12-06T01:40:10.547620+00:00",
+      "seconds": 0.0
+    }
+  ],
+  "rollback_plan_budget_minutes": 41,
+  "verdict": "PASS"
+}

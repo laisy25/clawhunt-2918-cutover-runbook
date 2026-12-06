@@ -1,0 +1,20 @@
+{
+  "archive": "evidence\\archive-rehearsal.tar.gz",
+  "bytes": 2044,
+  "files": [
+    "deployed.json",
+    "freeze.json",
+    "health-after-deploy.json",
+    "maintenance.json",
+    "migration-result.json",
+    "observation.json",
+    "post-migration-selfcheck.json",
+    "preflight.json",
+    "reconcile.json",
+    "route.json",
+    "seed.json",
+    "smoke.json",
+    "switch-audit.jsonl"
+  ],
+  "count": 13
+}

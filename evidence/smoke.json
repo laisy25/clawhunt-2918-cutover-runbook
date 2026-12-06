@@ -1,0 +1,41 @@
+{
+  "base_url": "http://127.0.0.1:8106",
+  "checks": [
+    {
+      "check": "1-login",
+      "ok": true,
+      "detail": "http 200",
+      "ms": 12.4
+    },
+    {
+      "check": "2-member-file",
+      "ok": true,
+      "detail": "http 200",
+      "ms": 41.6
+    },
+    {
+      "check": "3-signup",
+      "ok": true,
+      "detail": "http 201 status=already-signed-up",
+      "ms": 12.4
+    },
+    {
+      "check": "4-lead-flow",
+      "ok": true,
+      "detail": "http 200",
+      "ms": 13.6
+    },
+    {
+      "check": "5-kb-search",
+      "ok": true,
+      "detail": "http 200 hits=2",
+      "ms": 9.8
+    },
+    {
+      "check": "6-miniapp-auth",
+      "ok": true,
+      "detail": "http 200",
+      "ms": 9.3
+    }
+  ]
+}

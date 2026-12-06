@@ -1,0 +1,26 @@
+{
+  "base_url": "http://127.0.0.1:8106",
+  "checks": {
+    "healthz": {
+      "http": 200,
+      "body": {
+        "status": "ok",
+        "image_tag": "prod-2026-12-06-0001-rehearsal",
+        "alembic_revision": "0001",
+        "checks": {
+          "db": true,
+          "redis": true
+        },
+        "checked_at": "2026-12-06T01:39:28.478147+00:00"
+      },
+      "ms": 404.0
+    },
+    "disk": {
+      "free_pct": 30.3
+    },
+    "clock_skew_s": 0.0,
+    "alembic_version": "0001",
+    "connections_pct": 7.0
+  },
+  "ok": true
+}

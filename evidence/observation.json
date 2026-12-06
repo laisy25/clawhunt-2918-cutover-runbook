@@ -1,0 +1,15 @@
+{
+  "production_window_minutes": 30.0,
+  "wall_clock_seconds": 10.0,
+  "samples": 5,
+  "requests": 15,
+  "p50_ms": 2.7,
+  "p95_ms": 4.5,
+  "five_xx": 0,
+  "five_xx_pct": 0.0,
+  "redis_failures": 0,
+  "queue_backlog": 0,
+  "first_error_at": null,
+  "success_rate_pct": 100.0,
+  "ok": true
+}

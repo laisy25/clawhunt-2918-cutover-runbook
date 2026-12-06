@@ -1,0 +1,30 @@
+{
+  "checkpoint": "1970-01-01T00:00:00+00:00",
+  "tables": {
+    "members": {
+      "rows": 5,
+      "max_updated_at": "2026-12-06 09:39:21.980772+08:00"
+    },
+    "activities": {
+      "rows": 2,
+      "max_updated_at": "2026-12-06 09:39:21.980772+08:00"
+    },
+    "signups": {
+      "rows": 2,
+      "max_updated_at": "2026-12-06 09:39:21.980772+08:00"
+    },
+    "leads": {
+      "rows": 3,
+      "max_updated_at": "2026-12-06 09:39:21.980772+08:00"
+    },
+    "kb_docs": {
+      "rows": 5,
+      "max_updated_at": "2026-12-06 09:39:21.980772+08:00"
+    },
+    "miniapp_users": {
+      "rows": 0,
+      "max_updated_at": null
+    }
+  },
+  "total_rows": 17
+}

@@ -1,0 +1,44 @@
+{
+  "tables": {
+    "members": {
+      "source_rows": 5,
+      "target_rows": 5,
+      "row_diff": 0,
+      "checksum_equal": true
+    },
+    "activities": {
+      "source_rows": 2,
+      "target_rows": 2,
+      "row_diff": 0,
+      "checksum_equal": true
+    },
+    "signups": {
+      "source_rows": 2,
+      "target_rows": 2,
+      "row_diff": 0,
+      "checksum_equal": true
+    },
+    "leads": {
+      "source_rows": 3,
+      "target_rows": 3,
+      "row_diff": 0,
+      "checksum_equal": true
+    },
+    "kb_docs": {
+      "source_rows": 5,
+      "target_rows": 5,
+      "row_diff": 0,
+      "checksum_equal": true
+    },
+    "miniapp_users": {
+      "source_rows": 0,
+      "target_rows": 0,
+      "row_diff": 0,
+      "checksum_equal": true
+    }
+  },
+  "rows_with_difference": 0,
+  "checksum_with_difference": 0,
+  "diff_total": 0,
+  "verdict": "PASS"
+}

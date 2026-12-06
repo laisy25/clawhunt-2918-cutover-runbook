@@ -1,0 +1,601 @@
+{
+  "mode": "local",
+  "tag": "prod-2026-12-06-0001-rehearsal",
+  "previous_tag": "prod-2026-11-29-0001-rehearsal",
+  "started_at": "2026-12-06T01:39:25.523313+00:00",
+  "finished_at": "2026-12-06T01:40:10.548292+00:00",
+  "wall_clock_minutes": 0.75,
+  "records": [
+    {
+      "id": "S01",
+      "title": "召集与就位确认",
+      "owner": "CM",
+      "planned_offset_min": -60,
+      "planned_duration_min": 10,
+      "start_utc": "2026-12-06T01:39:25.523386+00:00",
+      "end_utc": "2026-12-06T01:39:25.523387+00:00",
+      "start_local": "09:39:25",
+      "end_local": "09:39:25",
+      "actual_seconds": 0.0,
+      "actual_minutes": 0.0,
+      "ok": true,
+      "detail": {
+        "rollback_package": "artifacts/rollback/prod-2026-11-29-0001/",
+        "acknowledged": 9
+      },
+      "error": null
+    },
+    {
+      "id": "S02",
+      "title": "回滚包与镜像就绪复核",
+      "owner": "SRE",
+      "planned_offset_min": -50,
+      "planned_duration_min": 10,
+      "start_utc": "2026-12-06T01:39:25.523432+00:00",
+      "end_utc": "2026-12-06T01:39:25.523433+00:00",
+      "start_local": "09:39:25",
+      "end_local": "09:39:25",
+      "actual_seconds": 0.0,
+      "actual_minutes": 0.0,
+      "ok": true,
+      "detail": {
+        "previous_tag": "prod-2026-11-29-0001-rehearsal",
+        "alembic_chain": "0001 -> 0002",
+        "package_files": 4
+      },
+      "error": null
+    },
+    {
+      "id": "S03",
+      "title": "发布维护公告并开启维护页",
+      "owner": "OPS",
+      "planned_offset_min": -40,
+      "planned_duration_min": 10,
+      "start_utc": "2026-12-06T01:39:25.523458+00:00",
+      "end_utc": "2026-12-06T01:39:27.199343+00:00",
+      "start_local": "09:39:25",
+      "end_local": "09:39:27",
+      "actual_seconds": 1.68,
+      "actual_minutes": 0.03,
+      "ok": true,
+      "detail": {
+        "maintenance": true,
+        "entry_status": 503,
+        "retry_after": "300",
+        "ok": true
+      },
+      "error": null
+    },
+    {
+      "id": "S04",
+      "title": "最终只读预检",
+      "owner": "SRE",
+      "planned_offset_min": -30,
+      "planned_duration_min": 10,
+      "start_utc": "2026-12-06T01:39:27.199419+00:00",
+      "end_utc": "2026-12-06T01:39:28.969891+00:00",
+      "start_local": "09:39:27",
+      "end_local": "09:39:28",
+      "actual_seconds": 1.77,
+      "actual_minutes": 0.03,
+      "ok": true,
+      "detail": {
+        "healthz": {
+          "http": 200,
+          "body": {
+            "status": "ok",
+            "image_tag": "prod-2026-12-06-0001-rehearsal",
+            "alembic_revision": "0001",
+            "checks": {
+              "db": true,
+              "redis": true
+            },
+            "checked_at": "2026-12-06T01:39:28.478147+00:00"
+          },
+          "ms": 404.0
+        },
+        "disk": {
+          "free_pct": 30.3
+        },
+        "clock_skew_s": 0.0,
+        "alembic_version": "0001",
+        "connections_pct": 7.0
+      },
+      "error": null
+    },
+    {
+      "id": "S05",
+      "title": "静默观察，等待冻结时刻",
+      "owner": "CM",
+      "planned_offset_min": -12,
+      "planned_duration_min": 12,
+      "start_utc": "2026-12-06T01:39:28.969970+00:00",
+      "end_utc": "2026-12-06T01:39:28.969972+00:00",
+      "start_local": "09:39:28",
+      "end_local": "09:39:28",
+      "actual_seconds": 0.0,
+      "actual_minutes": 0.0,
+      "ok": true,
+      "detail": {
+        "long_transactions": 0,
+        "open_batches": 0
+      },
+      "error": null
+    },
+    {
+      "id": "S06",
+      "title": "冻结试运行环境写入",
+      "owner": "DBA",
+      "planned_offset_min": 0,
+      "planned_duration_min": 3,
+      "start_utc": "2026-12-06T01:39:28.969999+00:00",
+      "end_utc": "2026-12-06T01:39:34.460422+00:00",
+      "start_local": "09:39:28",
+      "end_local": "09:39:34",
+      "actual_seconds": 5.49,
+      "actual_minutes": 0.09,
+      "ok": true,
+      "detail": {
+        "freeze": true,
+        "stage_probe_exit": 0,
+        "prod_probe_exit": 0,
+        "exit": 0,
+        "ok": true
+      },
+      "error": null
+    },
+    {
+      "id": "S07",
+      "title": "执行终次增量数据迁移",
+      "owner": "DE",
+      "planned_offset_min": 3,
+      "planned_duration_min": 15,
+      "start_utc": "2026-12-06T01:39:34.460509+00:00",
+      "end_utc": "2026-12-06T01:39:35.925093+00:00",
+      "start_local": "09:39:34",
+      "end_local": "09:39:35",
+      "actual_seconds": 1.46,
+      "actual_minutes": 0.02,
+      "ok": true,
+      "detail": {
+        "checkpoint": "1970-01-01T00:00:00+00:00",
+        "tables": {
+          "members": {
+            "rows": 5,
+            "max_updated_at": "2026-12-06 09:39:21.980772+08:00"
+          },
+          "activities": {
+            "rows": 2,
+            "max_updated_at": "2026-12-06 09:39:21.980772+08:00"
+          },
+          "signups": {
+            "rows": 2,
+            "max_updated_at": "2026-12-06 09:39:21.980772+08:00"
+          },
+          "leads": {
+            "rows": 3,
+            "max_updated_at": "2026-12-06 09:39:21.980772+08:00"
+          },
+          "kb_docs": {
+            "rows": 5,
+            "max_updated_at": "2026-12-06 09:39:21.980772+08:00"
+          },
+          "miniapp_users": {
+            "rows": 0,
+            "max_updated_at": null
+          }
+        },
+        "total_rows": 17
+      },
+      "error": null
+    },
+    {
+      "id": "S08",
+      "title": "迁移后自检",
+      "owner": "DE",
+      "planned_offset_min": 18,
+      "planned_duration_min": 8,
+      "start_utc": "2026-12-06T01:39:35.925205+00:00",
+      "end_utc": "2026-12-06T01:39:36.886932+00:00",
+      "start_local": "09:39:35",
+      "end_local": "09:39:36",
+      "actual_seconds": 0.96,
+      "actual_minutes": 0.02,
+      "ok": true,
+      "detail": {
+        "orphan_fk": 0,
+        "alembic_version": "0001",
+        "error_log_lines": 0,
+        "ok": true
+      },
+      "error": null
+    },
+    {
+      "id": "S09",
+      "title": "运行数据核对脚本（差异必须为 0）",
+      "owner": "DBA",
+      "planned_offset_min": 26,
+      "planned_duration_min": 8,
+      "start_utc": "2026-12-06T01:39:36.887028+00:00",
+      "end_utc": "2026-12-06T01:39:38.432792+00:00",
+      "start_local": "09:39:36",
+      "end_local": "09:39:38",
+      "actual_seconds": 1.55,
+      "actual_minutes": 0.03,
+      "ok": true,
+      "detail": {
+        "tables": {
+          "members": {
+            "source_rows": 5,
+            "target_rows": 5,
+            "row_diff": 0,
+            "checksum_equal": true
+          },
+          "activities": {
+            "source_rows": 2,
+            "target_rows": 2,
+            "row_diff": 0,
+            "checksum_equal": true
+          },
+          "signups": {
+            "source_rows": 2,
+            "target_rows": 2,
+            "row_diff": 0,
+            "checksum_equal": true
+          },
+          "leads": {
+            "source_rows": 3,
+            "target_rows": 3,
+            "row_diff": 0,
+            "checksum_equal": true
+          },
+          "kb_docs": {
+            "source_rows": 5,
+            "target_rows": 5,
+            "row_diff": 0,
+            "checksum_equal": true
+          },
+          "miniapp_users": {
+            "source_rows": 0,
+            "target_rows": 0,
+            "row_diff": 0,
+            "checksum_equal": true
+          }
+        },
+        "rows_with_difference": 0,
+        "checksum_with_difference": 0,
+        "diff_total": 0,
+        "verdict": "PASS"
+      },
+      "error": null
+    },
+    {
+      "id": "D1",
+      "title": "决策点 1：迁移核对之后",
+      "owner": "DBA",
+      "planned_offset_min": 34,
+      "planned_duration_min": 3,
+      "start_local": "09:39:38",
+      "end_local": "09:39:38",
+      "actual_seconds": 0.0,
+      "actual_minutes": 0.0,
+      "ok": true,
+      "detail": {
+        "reconcile_diff_zero": {
+          "ok": true,
+          "value": 0
+        },
+        "migration_rows": {
+          "ok": true,
+          "value": 17
+        },
+        "alembic_at_0001": {
+          "ok": true,
+          "value": "0001"
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "S10",
+      "title": "部署生产版本（指定镜像标签 + alembic upgrade head）",
+      "owner": "SRE",
+      "planned_offset_min": 37,
+      "planned_duration_min": 12,
+      "start_utc": "2026-12-06T01:39:38.563621+00:00",
+      "end_utc": "2026-12-06T01:39:40.680118+00:00",
+      "start_local": "09:39:38",
+      "end_local": "09:39:40",
+      "actual_seconds": 2.12,
+      "actual_minutes": 0.04,
+      "ok": true,
+      "detail": {
+        "image_tag": "prod-2026-12-06-0001-rehearsal",
+        "previous_tag": "prod-2026-11-29-0001-rehearsal",
+        "started_at": "2026-12-06T01:39:38.803206+00:00",
+        "alembic": {
+          "exit_code": 0,
+          "tail": []
+        },
+        "status": "deployed",
+        "finished_at": "2026-12-06T01:39:40.662223+00:00"
+      },
+      "error": null
+    },
+    {
+      "id": "S11",
+      "title": "部署后健康检查",
+      "owner": "SRE",
+      "planned_offset_min": 49,
+      "planned_duration_min": 3,
+      "start_utc": "2026-12-06T01:39:40.680214+00:00",
+      "end_utc": "2026-12-06T01:39:41.151281+00:00",
+      "start_local": "09:39:40",
+      "end_local": "09:39:41",
+      "actual_seconds": 0.47,
+      "actual_minutes": 0.01,
+      "ok": true,
+      "detail": {
+        "status": "ok",
+        "image_tag": "prod-2026-12-06-0001-rehearsal",
+        "alembic_revision": "0002",
+        "ok": true
+      },
+      "error": null
+    },
+    {
+      "id": "S12",
+      "title": "冒烟测试 6 条",
+      "owner": "QA",
+      "planned_offset_min": 52,
+      "planned_duration_min": 15,
+      "start_utc": "2026-12-06T01:39:41.151388+00:00",
+      "end_utc": "2026-12-06T01:39:42.205134+00:00",
+      "start_local": "09:39:41",
+      "end_local": "09:39:42",
+      "actual_seconds": 1.05,
+      "actual_minutes": 0.02,
+      "ok": true,
+      "detail": {
+        "passed": 6,
+        "total": 6,
+        "worst_ms": 41.6
+      },
+      "error": null
+    },
+    {
+      "id": "D2",
+      "title": "决策点 2：冒烟测试之后",
+      "owner": "TL",
+      "planned_offset_min": 67,
+      "planned_duration_min": 3,
+      "start_local": "09:39:43",
+      "end_local": "09:39:43",
+      "actual_seconds": 0.0,
+      "actual_minutes": 0.0,
+      "ok": true,
+      "detail": {
+        "smoke_six_of_six": {
+          "ok": true,
+          "value": 6
+        },
+        "smoke_worst_ms": {
+          "ok": true,
+          "value": 41.6
+        },
+        "deploy_record": {
+          "ok": true,
+          "value": "deployed"
+        },
+        "alembic_at_0002": {
+          "ok": true,
+          "value": "0002"
+        },
+        "health_ok": {
+          "ok": true,
+          "value": "prod-2026-12-06-0001-rehearsal"
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "S13",
+      "title": "切换 DNS 或网关路由",
+      "owner": "SRE",
+      "planned_offset_min": 70,
+      "planned_duration_min": 8,
+      "start_utc": "2026-12-06T01:39:43.850882+00:00",
+      "end_utc": "2026-12-06T01:39:47.777420+00:00",
+      "start_local": "09:39:43",
+      "end_local": "09:39:47",
+      "actual_seconds": 3.93,
+      "actual_minutes": 0.07,
+      "ok": true,
+      "detail": {
+        "route": "prod-2026-12-06-0001-rehearsal",
+        "observed": [
+          "prod-2026-12-06-0001-rehearsal",
+          "prod-2026-12-06-0001-rehearsal",
+          "prod-2026-12-06-0001-rehearsal",
+          "prod-2026-12-06-0001-rehearsal",
+          "prod-2026-12-06-0001-rehearsal"
+        ],
+        "ok": true
+      },
+      "error": null
+    },
+    {
+      "id": "S14",
+      "title": "观察期（30 分钟）",
+      "owner": "SRE",
+      "planned_offset_min": 78,
+      "planned_duration_min": 30,
+      "start_utc": "2026-12-06T01:39:47.777509+00:00",
+      "end_utc": "2026-12-06T01:39:58.665710+00:00",
+      "start_local": "09:39:47",
+      "end_local": "09:39:58",
+      "actual_seconds": 10.89,
+      "actual_minutes": 0.18,
+      "ok": true,
+      "detail": {
+        "production_window_minutes": 30.0,
+        "wall_clock_seconds": 10.0,
+        "samples": 5,
+        "requests": 15,
+        "p50_ms": 2.7,
+        "p95_ms": 4.5,
+        "five_xx": 0,
+        "five_xx_pct": 0.0,
+        "redis_failures": 0,
+        "queue_backlog": 0,
+        "first_error_at": null,
+        "success_rate_pct": 100.0,
+        "ok": true
+      },
+      "error": null
+    },
+    {
+      "id": "D3",
+      "title": "决策点 3：观察期之后（最终决策）",
+      "owner": "CTO",
+      "planned_offset_min": 108,
+      "planned_duration_min": 3,
+      "start_local": "09:39:58",
+      "end_local": "09:39:58",
+      "actual_seconds": 0.0,
+      "actual_minutes": 0.0,
+      "ok": true,
+      "detail": {
+        "five_xx_zero": {
+          "ok": true,
+          "value": 0
+        },
+        "p95_under_budget": {
+          "ok": true,
+          "value": 4.5
+        },
+        "redis_failures_zero": {
+          "ok": true,
+          "value": 0
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "S15",
+      "title": "关闭维护页并发布上线公告",
+      "owner": "OPS",
+      "planned_offset_min": 111,
+      "planned_duration_min": 5,
+      "start_utc": "2026-12-06T01:39:58.668769+00:00",
+      "end_utc": "2026-12-06T01:40:00.379732+00:00",
+      "start_local": "09:39:58",
+      "end_local": "09:40:00",
+      "actual_seconds": 1.71,
+      "actual_minutes": 0.03,
+      "ok": true,
+      "detail": {
+        "maintenance": false,
+        "entry_status": 200,
+        "retry_after": null,
+        "ok": true
+      },
+      "error": null
+    },
+    {
+      "id": "S16",
+      "title": "值班交接与记录归档",
+      "owner": "CM",
+      "planned_offset_min": 116,
+      "planned_duration_min": 4,
+      "start_utc": "2026-12-06T01:40:00.379815+00:00",
+      "end_utc": "2026-12-06T01:40:00.610236+00:00",
+      "start_local": "09:40:00",
+      "end_local": "09:40:00",
+      "actual_seconds": 0.23,
+      "actual_minutes": 0.0,
+      "ok": true,
+      "detail": {
+        "archive": "evidence\\archive-rehearsal.tar.gz",
+        "bytes": 2044,
+        "files": [
+          "deployed.json",
+          "freeze.json",
+          "health-after-deploy.json",
+          "maintenance.json",
+          "migration-result.json",
+          "observation.json",
+          "post-migration-selfcheck.json",
+          "preflight.json",
+          "reconcile.json",
+          "route.json",
+          "seed.json",
+          "smoke.json",
+          "switch-audit.jsonl"
+        ],
+        "count": 13
+      },
+      "error": null
+    },
+    {
+      "id": "S17",
+      "title": "回滚窗口关闭 / 宣布切换完成（或宣布回滚完成）",
+      "owner": "CM",
+      "planned_offset_min": 180,
+      "planned_duration_min": 0,
+      "start_utc": "2026-12-06T01:40:00.610377+00:00",
+      "end_utc": "2026-12-06T01:40:01.310517+00:00",
+      "start_local": "09:40:00",
+      "end_local": "09:40:01",
+      "actual_seconds": 0.7,
+      "actual_minutes": 0.01,
+      "ok": true,
+      "detail": {
+        "decision": "GO",
+        "route_image_tag": "prod-2026-12-06-0001-rehearsal",
+        "closed_at": "2026-12-06T01:40:01.269397+00:00",
+        "rollback_channel_open": false
+      },
+      "error": null
+    }
+  ],
+  "rollback_drill": {
+    "started_at": "2026-12-06T01:40:01.310640+00:00",
+    "finished_at": "2026-12-06T01:40:10.547628+00:00",
+    "seconds": 9.24,
+    "steps": [
+      {
+        "step": "R1-route-back",
+        "ok": true,
+        "at": "2026-12-06T01:40:01.310645+00:00",
+        "seconds": 1.18
+      },
+      {
+        "step": "R2-alembic-down",
+        "ok": true,
+        "at": "2026-12-06T01:40:02.489950+00:00",
+        "seconds": 1.97
+      },
+      {
+        "step": "R3-maintenance-on",
+        "ok": true,
+        "at": "2026-12-06T01:40:04.462397+00:00",
+        "seconds": 1.27
+      },
+      {
+        "step": "R4-unfreeze",
+        "ok": true,
+        "at": "2026-12-06T01:40:05.736659+00:00",
+        "seconds": 1.73
+      },
+      {
+        "step": "R5-health",
+        "ok": true,
+        "at": "2026-12-06T01:40:10.547620+00:00",
+        "seconds": 0.0
+      }
+    ],
+    "rollback_plan_budget_minutes": 41,
+    "verdict": "PASS"
+  }
+}

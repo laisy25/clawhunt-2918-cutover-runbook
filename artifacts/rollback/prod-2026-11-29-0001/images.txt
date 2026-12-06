@@ -1,0 +1,2 @@
+registry.local/member-space/app:prod-2026-11-29-0001    sha256:6d1f0b7c9a2e4d8f5b3c1a0e9d7c6b5a4f3e2d1c0b9a8f7e6d5c4b3a2f1e0d9c
+registry.local/member-space/app:prod-2026-12-06-0001    sha256:1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f809

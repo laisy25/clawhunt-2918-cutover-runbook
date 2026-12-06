@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+evidence/*.tar.gz
+evidence/archive-*.tar.gz
+.venv/
